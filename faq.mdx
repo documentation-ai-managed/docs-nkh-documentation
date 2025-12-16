@@ -1,0 +1,98 @@
+---
+title: Frequently Asked Questions
+description: Answers to common queries about using Nkh Documentation, from setup issues to advanced features.
+---
+
+## Common Account and Access Issues
+
+Nkh Documentation provides a secure space for your project docs. Use the components below to resolve typical problems.
+
+<Callout kind="tip">
+  Always check your email for verification links before contacting support.
+</Callout>
+
+<Tabs>
+  <Tab title="Forgot Password" icon="key">
+    <Steps>
+      <Step title="Reset Password" icon="refresh-cw">
+        Visit the login page and click "Forgot Password". Enter your email address.
+      </Step>
+      <Step title="Check Email">
+        Look for a reset link in your inbox or spam folder. It expires in 1 hour.
+      </Step>
+      <Step title="Set New Password">
+        Click the link and create a strong password with at least 12 characters.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Access Denied" icon="shield">
+    <ExpandableGroup>
+      <Expandable title="Two-Factor Authentication Issues">
+        Ensure your authenticator app shows the correct time. Resync if needed:
+
+        ```bash
+        nkh auth resync --app-timezone=UTC
+        ```
+      </Expandable>
+      <Expandable title="Role Permissions">
+        Admins control access. Ask your team lead to grant "editor" role via the dashboard.
+      </Expandable>
+    </ExpandableGroup>
+  </Tab>
+</Tabs>
+
+## Content Management Tips
+
+Manage your MDX pages efficiently with these best practices.
+
+<Columns cols={2}>
+  <Card title="Organize with Frontmatter" icon="file-text" href="#">
+    Use YAML frontmatter for metadata like titles and descriptions.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#">
+    Connect to GitHub for seamless collaboration.
+  </Card>
+</Columns>
+
+### Editing MDX Files
+
+To add components safely, follow this pattern:
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Example: Add a Callout component
+  <Callout kind="info">
+    This is a sample notice.
+  </Callout>
+  ```
+  ```python
+  # Use in Markdown files too
+  ```
+</CodeGroup>
+
+<Callout kind="alert">
+  Avoid raw `{` or `<` characters in prose without backticks, as they break JSX parsing.
+</Callout>
+
+## Support and Resources
+
+Get help quickly from these channels.
+
+| Resource | Description | Link |
+|----------|-------------|------|
+| Documentation | Full guides and API reference | /docs |
+| Community Forum | Ask questions from other users | https://forum.nkh.dev |
+| Email Support | Priority for paid plans | support@nkh.dev |
+| Status Page | Check for outages | https://status.nkh.dev |
+
+<Expandable title="Advanced Troubleshooting" default-open="false">
+  Run diagnostics locally:
+
+  ```bash
+  nkh docs diagnose --project=my-project
+  ```
+
+  This checks for common issues like invalid YAML or missing components.
+</Expandable>
+
+For custom setups, review the [CLI reference](/cli) or join our Discord.

@@ -1,0 +1,153 @@
+---
+title: Configuring Your Space
+description: Learn how to customize themes, set brand colors, manage permissions, and tailor your documentation environment.
+---
+
+## Overview
+
+Customize your Nkh Documentation space to match your brand and control access. Set themes with your brand color like `#3B82F6`, manage user roles, and integrate with external tools. Follow these steps to get started quickly.
+
+<Columns cols={3}>
+  <Card title="Theme Setup" icon="palette" href="#theme-setup">
+    Apply custom colors and fonts.
+  </Card>
+  <Card title="Permissions" icon="users" href="#permissions">
+    Control who edits and views docs.
+  </Card>
+  <Card title="Integrations" icon="plug" href="#integrations">
+    Connect to GitHub, Slack, and more.
+  </Card>
+</Columns>
+
+## Theme and Branding Setup
+
+Tailor your documentation's appearance with custom themes. Update the configuration file to set primary colors, fonts, and logos.
+
+<Steps>
+  <Step title="Edit Config File" icon="edit-3">
+    Locate `nkh.config.json` in your project root.
+  </Step>
+  <Step title="Set Brand Color" icon="palette">
+    Add your hex color code.
+
+    ```json
+    {
+      "theme": {
+        "primaryColor": "#3B82F6"
+      }
+    }
+    ```
+  </Step>
+  <Step title="Apply Changes" icon="refresh-cw">
+    Restart your development server or deploy to see updates.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use tools like [coolors.co](https://coolors.co) to generate complementary colors for `#3B82F6`.
+</Callout>
+
+For advanced theming, override CSS variables:
+
+````jsx
+<CodeGroup tabs="CSS,SCSS">
+  ```css
+  :root {
+    --primary: #3B82F6;
+    --primary-dark: #2563EB;
+  }
+  ```
+  ```scss
+  :root {
+    --primary: #3B82F6;
+    --primary-dark: darken(#3B82F6, 10%);
+  }
+  ```
+</CodeGroup>
+````
+
+## User Permissions
+
+Manage access levels to protect your content. Define roles like Viewer, Editor, and Admin in your space settings.
+
+<Tabs>
+  <Tab title="Viewer" icon="eye">
+    Read-only access.
+
+    | Permission | Allowed |
+    |------------|---------|
+    | View pages | ✅ Yes |
+    | Edit content | ❌ No |
+    | Manage users | ❌ No |
+  </Tab>
+  <Tab title="Editor" icon="edit">
+    Edit documents.
+
+    | Permission | Allowed |
+    |------------|---------|
+    | View pages | ✅ Yes |
+    | Edit content | ✅ Yes |
+    | Manage users | ❌ No |
+  </Tab>
+  <Tab title="Admin" icon="shield">
+    Full control.
+
+    | Permission | Allowed |
+    |------------|---------|
+    | View pages | ✅ Yes |
+    | Edit content | ✅ Yes |
+    | Manage users | ✅ Yes |
+  </Tab>
+</Tabs>
+
+<Callout kind="alert">
+  Always review permissions before inviting external collaborators to avoid unauthorized changes.
+</Callout>
+
+## Integration Options
+
+Connect Nkh Documentation to your workflow tools for seamless collaboration.
+
+<ExpandableGroup>
+  <Expandable title="GitHub Integration" default-open="true">
+    Sync documentation with your repository.
+
+    <Steps>
+      <Step title="Generate Token" icon="key">
+        Create a personal access token in GitHub settings with `repo` scope.
+      </Step>
+      <Step title="Configure" icon="settings">
+        ```bash
+        nkh config set github.token YOUR_GITHUB_TOKEN
+        ```
+      </Step>
+    </Steps>
+  </Expandable>
+  <Expandable title="Slack Notifications">
+    Get alerts for new deployments.
+
+    ```json
+    {
+      "integrations": {
+        "slack": {
+          "webhook": "https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK"
+        }
+      }
+    }
+    ```
+  </Expandable>
+</ExpandableGroup>
+
+## Advanced Configuration
+
+For custom setups, edit environment variables.
+
+```bash
+# Set base URL for deployments
+NKH_BASE_URL=https://docs.yourcompany.com
+
+# Enable preview features
+NKH_PREVIEW_FEATURES=true
+```
+
+These settings ensure your space aligns with your branding and security needs. Test changes in a staging environment first.

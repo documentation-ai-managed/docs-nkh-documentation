@@ -1,0 +1,162 @@
+---
+title: Changelog
+description: Track updates, new features, and improvements to Nkh Documentation over time.
+---
+
+## Changelog Overview
+
+Nkh Documentation releases updates regularly to enhance your documentation experience. You receive new components, performance improvements, and bug fixes to keep your docs modern and reliable. Check this page frequently to stay informed about changes that affect your setup.
+
+<Callout kind="info">
+  Subscribe to our RSS feed or GitHub notifications to get instant alerts on new releases.
+</Callout>
+
+<Columns cols={3}>
+  <Card title="Latest Release" icon="gift" href="/docs/releases/latest">
+    Jump to the most recent changes and upgrade instructions.
+  </Card>
+  <Card title="Contribute" icon="github" href="https://github.com/nkh/docs" target="_blank">
+    Help shape the future by submitting pull requests.
+  </Card>
+  <Card title="Roadmap" icon="map" href="/docs/roadmap">
+    See upcoming features and planned enhancements.
+  </Card>
+</Columns>
+
+## Recent Updates
+
+<Update label="2024-10-20" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added `<Update>` component for streamlined changelog entries
+- Introduced `<Columns>` support with responsive grid layouts up to 5 columns
+- New `<Video>` and `<Iframe>` components for embedding media seamlessly
+
+## Improvements
+
+- Enhanced syntax highlighting in `<CodeGroup>` with better theme support
+- Performance boost for large documentation sites with lazy-loaded components
+
+</Update>
+
+<Update label="2024-10-05" description="v1.1.0" tags={["bugfix", "improvement"]}>
+
+## Bug Fixes
+
+- Fixed parsing errors with nested code blocks using 4 backticks
+- Resolved attribute quoting issues in JSX components (double quotes now enforced)
+- Corrected Mermaid diagram rendering (code block only, no JSX component)
+
+## Improvements
+
+- Better escaping for special characters like `{`, `}`, `<`, `>` in prose
+- Updated `<Steps>` component to support custom icons and numbering
+
+</Update>
+
+<Update label="2024-09-20" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Initial release with core components: `<Callout>`, `<Card>`, `<Tabs>`, `<CodeGroup>`
+- Full MDX parsing support with YAML frontmatter validation
+- Integrated Lucide icons library for consistent visuals
+
+## Breaking Changes
+
+- Removed legacy H1 heading support; always start with H2
+- Standardized attribute syntax: double quotes for strings, JSX braces for arrays
+
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to update your Nkh Documentation site to the latest version.
+
+<Steps>
+  <Step title="Backup Your Site" icon="database">
+
+    Create a backup of your current documentation:
+
+    ```bash
+    git checkout -b backup-$(date +%Y%m%d)
+    git push origin backup-$(date +%Y%m%d)
+    ```
+
+  </Step>
+  <Step title="Update Dependencies" icon="package">
+
+    <Tabs>
+      <Tab title="npm" icon="npm">
+        ```bash
+        npm update nkh-docs@latest
+        npm run build
+        ```
+      </Tab>
+      <Tab title="yarn" icon="yarn">
+        ```bash
+        yarn upgrade nkh-docs@latest
+        yarn build
+        ```
+      </Tab>
+    </Tabs>
+
+  </Step>
+  <Step title="Test Changes" icon="test-tube">
+
+    Verify components work:
+
+    <CodeGroup tabs="JavaScript,TypeScript">
+    ```javascript
+    // Example: Using new Update component
+    import { Update } from 'nkh-docs/components';
+    ```
+    ```typescript
+    // Type-safe usage
+    import { Update } from 'nkh-docs/components';
+    const changes: string[] = ['New features added'];
+    ```
+    </CodeGroup>
+
+  </Step>
+  <Step title="Deploy" icon="rocket">
+
+    Push to production after confirming no parsing errors.
+
+    ```bash
+    git push origin main
+    npm run deploy
+    ```
+
+  </Step>
+</Steps>
+
+## Common Code Changes
+
+Review these before/after examples for key updates.
+
+<CodeGroup tabs="Before v1.2.0,After v1.2.0">
+```jsx
+// Before: Raw special characters caused errors
+Use {API_KEY} and <Component> directly.
+```
+```jsx
+// After: Proper escaping with backticks
+Use `{API_KEY}` and `<Component>` directly.
+```
+</CodeGroup>
+
+<Expandable title="Detailed Migration Guide" default-open="false">
+
+If you encounter issues, check the migration notes:
+
+| Version | Key Changes | Impact |
+|---------|-------------|--------|
+| v1.2.0 | New media components | Low |
+| v1.1.0 | Fixed parsing | Medium |
+| v1.0.0 | Core setup | High |
+
+Consult full release notes for each version.
+
+</Expandable>

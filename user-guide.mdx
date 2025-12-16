@@ -1,0 +1,123 @@
+---
+title: User Guide: Managing Your Documentation
+description: Step-by-step instructions on creating, editing, and organizing content within your Nkh documentation space.
+---
+
+## Overview
+
+Welcome to the Nkh Documentation User Guide. You manage all your project documentation in this space. Create pages, organize content hierarchically, and collaborate with your team using built-in tools.
+
+<Callout kind="info">
+  Nkh supports MDX for rich documentation with components like Steps, Tabs, and Cards.
+</Callout>
+
+## Creating New Pages
+
+Follow these steps to create your first documentation page.
+
+<Steps>
+  <Step title="Navigate to Pages" icon="layout">
+    Open the sidebar and select the `Pages` section.
+  </Step>
+  <Step title="Click New Page" icon="plus">
+    Choose `New Page` from the menu.
+  </Step>
+  <Step title="Add Frontmatter" icon="edit-3">
+    Enter YAML frontmatter with `title` and `description`:
+
+````mdx
+```yaml
+---
+title: My New Page
+description: Page description here.
+---
+```
+````
+  </Step>
+  <Step title="Publish" icon="upload">
+    Save and publish to make it live.
+  </Step>
+</Steps>
+
+## Editing Content
+
+Edit pages using the visual editor or raw MDX mode. Switch between them based on your needs.
+
+<Tabs>
+  <Tab title="Visual Editor" icon="edit">
+    Drag and drop components like `<Card>` and `<Steps>`. Preview changes in real-time.
+  </Tab>
+  <Tab title="MDX Mode" icon="code">
+    Write raw MDX with full control:
+
+````mdx
+```javascript
+// Example: Add a code block
+console.log("Hello, Nkh!");
+```
+````
+
+    Use backticks for inline code like `{variable}`.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Always escape special characters in prose: `{API_KEY}`, `<Component>`.
+</Callout>
+
+## Organizing Your Content
+
+Structure your documentation with folders and navigation. Use these methods to keep content accessible.
+
+<Columns cols={2}>
+  <Card title="Folders" icon="folder" href="#">
+    Create nested folders for guides, APIs, and changelogs.
+  </Card>
+  <Card title="Tags" icon="tag" href="#">
+    Assign tags like `feature` or `guide` for filtering.
+  </Card>
+</Columns>
+
+| Method     | Use Case                  | Example Structure                  |
+|------------|---------------------------|------------------------------------|
+| Folders    | Hierarchical navigation   | `/docs/guides/user-guide.mdx`      |
+| Tags       | Cross-page search         | `tags={["api", "sdk"]}`            |
+| Navigation | Sidebar links             | Auto-generated from frontmatter    |
+
+## Collaboration Tools
+
+Invite team members and manage permissions.
+
+<ExpandableGroup>
+  <Expandable title="Inviting Collaborators" default-open="true">
+    Go to `Settings > Team`. Add emails and set roles: `Editor` or `Viewer`.
+
+    ```bash
+    # Example invite command (CLI)
+    nkh invite user@example.com --role=editor
+    ```
+  </Expandable>
+  <Expandable title="Version History">
+    Track changes with built-in diffs. Revert to previous versions easily.
+  </Expandable>
+</ExpandableGroup>
+
+## Advanced Tips
+
+Customize your space with brand colors like `#3B82F6`. Use components extensively for engaging docs.
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+// Nkh API example
+const nkh = new NkhClient({ apiKey: 'YOUR_API_KEY' });
+await nkh.pages.create({ title: 'New Doc' });
+```
+```python
+# Python SDK
+from nkh import Client
+client = Client(api_key='YOUR_API_KEY')
+client.pages.create(title='New Doc')
+```
+</CodeGroup>
+
+Start building your documentation today!

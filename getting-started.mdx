@@ -1,0 +1,123 @@
+---
+title: Getting Started with Nkh
+description: Quick steps to set up your account, create a documentation space, and start building your first project.
+---
+
+## Overview
+
+Nkh provides a complete documentation platform where you manage spaces, projects, and MDX pages. You start by creating an account, then set up a space for your project, and finally initialize your first documentation site. This guide walks you through each step in under five minutes.
+
+<Columns cols={3}>
+  <Card title="Sign Up" icon="user-plus" href="#create-account">
+    Register with your email in seconds.
+  </Card>
+  <Card title="New Space" icon="folder-plus" href="#create-space">
+    Organize your docs in dedicated spaces.
+  </Card>
+  <Card title="First Project" icon="package" href="#setup-project">
+    Build and deploy your site quickly.
+  </Card>
+</Columns>
+
+## Create Your Account
+
+Sign up for Nkh to access your documentation dashboard.
+
+<Steps>
+  <Step title="Visit Nkh Homepage" icon="globe">
+    Navigate to [nkh.dev](https://nkh.dev) and click **Sign Up**.
+  </Step>
+  <Step title="Enter Details" icon="user">
+    Provide your email, create a password, and verify your account via the confirmation link.
+  </Step>
+  <Step title="Complete Onboarding" icon="check-circle">
+    Select your plan (free tier available) and set your workspace name.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use a strong password or enable two-factor authentication during signup for added security.
+</Callout>
+
+## Create a New Documentation Space
+
+After logging in, create a space to hold your project docs. Choose your preferred method.
+
+<Tabs>
+  <Tab title="Web UI" icon="mouse-pointer">
+    <Steps>
+      <Step title="Dashboard" icon="layout">
+        From the dashboard, click **New Space**.
+      </Step>
+      <Step title="Configure" icon="settings">
+        Enter a name like `my-project-docs`, select MDX format, and choose visibility (public/private).
+      </Step>
+      <Step title="Create" icon="check">
+        Click **Create Space** to generate your new documentation area.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="CLI" icon="terminal">
+    Install the Nkh CLI first, then run these commands.
+
+    ```bash
+    npm install -g @nkh/cli
+    nkh login --email your-email@example.com
+    nkh space create my-project-docs --format mdx --visibility public
+    ```
+  </Tab>
+</Tabs>
+
+## Initialize Your First Project
+
+Inside your new space, set up the project configuration. Use the dashboard editor or CLI to add a `nkh.config.json` file.
+
+<CodeGroup tabs="JSON,YAML">
+  ```json
+  {
+    "name": "My Project Docs",
+    "brandColor": "#3B82F6",
+    "pages": [
+      {
+        "path": "getting-started.mdx",
+        "title": "Getting Started"
+      }
+    ]
+  }
+  ```
+  ```yaml
+  name: My Project Docs
+  brandColor: "#3B82F6"
+  pages:
+    - path: getting-started.mdx
+      title: Getting Started
+  ```
+</CodeGroup>
+
+Preview your site by clicking **Deploy Preview** in the space settings. Changes publish automatically on save.
+
+<Callout kind="success">
+  Your first page renders with the Nkh theme. Customize further with custom components.
+</Callout>
+
+## Next Steps
+
+Explore advanced features:
+
+<Columns cols={2}>
+  <Card title="Custom Components" icon="puzzle" href="/docs/components">
+    Add `<Callout>` and other elements to your pages.
+  </Card>
+  <Card title="API Integration" icon="zap" href="/docs/api">
+    Connect external data sources.
+  </Card>
+</Columns>
+
+```mermaid
+graph TD
+    A[Sign Up] --> B[Create Space]
+    B --> C[Init Config]
+    C --> D[Deploy & Share]
+```
+
+You now have a live documentation site. Add more pages via the editor and collaborate with your team.
